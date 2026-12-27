@@ -1,33 +1,29 @@
 # Akidoro
 
-Akidoro is a distraction-free Pomodoro timer with weekly statistics, plain-text notes, guest/local data persistence, and link-based music (YouTube and Spotify).
+A local-first productivity workspace for focused work: Pomodoro sessions, tasks, projects, notes, a whiteboard, weekly statistics and link-based music.
+
+**No sign-in or remote configuration required.** Built with React, TypeScript and Vite.
 
 ## Features
 
-- Pomodoro timer with focus, short break, long break and statistics.
-- Notes with create/edit/delete, previews, timestamps, undo and responsive layout.
-- All notes, session history and settings are stored locally in this browser.
-- Backup export/import as versioned JSON.
-- URL-only YouTube/Spotify embeds. No music account is connected.
-- Works without an account or any remote configuration.
+- Focus, short break and long break timers, customizable durations, focus mode and a floating timer.
+- Projects and tasks to organize work, with weekly statistics and session history.
+- Searchable plain-text notes, previews, pins, and an Excalidraw-based whiteboard.
+- Browser-local persistence with a versioned JSON backup and manual recovery options.
+- Optional completion sounds, notifications, light/dark themes and YouTube/Spotify embeds without connecting a music account.
 
-## Local-first data
+## Quick start
 
-Akidoro does not require sign-in. Data is stored locally in this browser and is not synced between devices.
-Data can be lost when the browser's site data is cleared. Sharing a browser profile means sharing this local data.
-
-## Setup
-
-Install dependencies and run the local server:
+Use Node.js 22 (the version used by the deployment workflow).
 
 ```bash
 npm ci
 npm run dev
 ```
 
-No environment variables are required.
+Open `http://localhost:5173/`. No environment variables are required.
 
-Run checks:
+Run the repository's checks:
 
 ```bash
 npm run check
@@ -35,25 +31,23 @@ npm test
 npm run build
 ```
 
-## Backup and restore
+## User guides
 
-Use Settings → Export backup (JSON) to download notes, progress and settings.
-Use Settings → Import backup (JSON) to merge data by id. Existing data is preserved and duplicates are avoided.
+| Guide | What's inside |
+| --- | --- |
+| [Timer](docs/timer.md) | Modes, keyboard shortcuts and floating timer |
+| [Projects, notes and whiteboard](docs/projects-and-notes.md) | Organize focus work and capture ideas |
+| [Statistics](docs/statistics.md) | Weekly totals, history and filters |
+| [Data and backups](docs/data-and-backups.md) | Move data safely, merge backups and recover local data |
+| [Music and alerts](docs/music-and-alerts.md) | External players, sound and notifications |
 
-## Guest/account-scoped local data
+## Development and deployment
 
-Akidoro keeps separate local namespaces for any legacy account-scoped data that exists in this browser.
-If scoped data is found, the app offers an explicit import choice. It is never merged silently.
+- [Development guide](docs/development.md): code structure and regression checklist.
+- [GitHub Pages deployment](docs/deployment.md): verify the build and publish it manually to `/Akidoro/`.
 
-## GitHub Pages deployment
+## Local-first data
 
-The app is deployed to GitHub Pages at `/Akidoro/`.
+Data stays in the current browser profile and website origin. Clearing site data can erase it; moving devices requires an export and import. Use **Settings → Export backup (JSON)** before changing browsers or clearing data. Backup imports merge records but may also change settings or remap IDs; see the [backup guide](docs/data-and-backups.md).
 
-- Ensure GitHub Pages is enabled: Settings → Pages → Build and deployment → Source: GitHub Actions.
-- No repository variables are required for the frontend.
-- Run the `Deploy to GitHub Pages` workflow in the Actions tab after review.
-
-## Notes on remote infrastructure
-
-Historical Supabase migrations and remote infrastructure are intentionally left untouched.
-This frontend no longer depends on them for normal use.
+Historical Supabase migrations and remote infrastructure are intentionally left untouched. The frontend no longer relies on them for normal use.
