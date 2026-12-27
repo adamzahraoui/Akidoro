@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Akidoro - a distraction-free Pomodoro timer with weekly statistics, Google sign-in via Supabase and link-based music.",
+  "description": "Akidoro - a local-first Pomodoro timer and productivity workspace with projects, notes, whiteboards and weekly statistics.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
